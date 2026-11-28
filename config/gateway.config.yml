@@ -1,0 +1,47 @@
+http:
+  port: 8080
+
+admin:
+  port: 9876
+  host: localhost
+
+apiEndpoints:
+  publicAuth:
+    host: '*'
+    paths:
+      - /api/v1/auth/register
+      - /api/v1/auth/login
+    methods: POST
+  securedApi:
+    host: '*'
+    pathRegex: '^/api/v1(?:/|$)'
+
+serviceEndpoints:
+  backend:
+    url: 'http://localhost:3000'
+
+policies:
+  - jwt-auth
+  - proxy
+
+pipelines:
+  publicAuth:
+    apiEndpoints:
+      - publicAuth
+    policies:
+      - proxy:
+          action:
+            serviceEndpoint: backend
+            changeOrigin: true
+            proxyTimeout: 20000
+
+  securedApi:
+    apiEndpoints:
+      - securedApi
+    policies:
+      - jwt-auth: {}
+      - proxy:
+          action:
+            serviceEndpoint: backend
+            changeOrigin: true
+            proxyTimeout: 20000
