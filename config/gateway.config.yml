@@ -11,6 +11,8 @@ apiEndpoints:
     paths:
       - /api/v1/auth/register
       - /api/v1/auth/login
+      - /api/v1/auth/password-reset/request
+      - /api/v1/auth/password-reset/confirm
     methods: POST
   securedApi:
     host: '*'
@@ -22,6 +24,8 @@ serviceEndpoints:
 
 policies:
   - jwt-auth
+  - strip-api-prefix
+  - cors
   - proxy
 
 pipelines:
@@ -29,6 +33,21 @@ pipelines:
     apiEndpoints:
       - publicAuth
     policies:
+      - cors:
+          action:
+            origin: '*'
+            methods:
+              - GET
+              - HEAD
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+      - strip-api-prefix: {}
       - proxy:
           action:
             serviceEndpoint: backend
@@ -39,7 +58,22 @@ pipelines:
     apiEndpoints:
       - securedApi
     policies:
+      - cors:
+          action:
+            origin: '*'
+            methods:
+              - GET
+              - HEAD
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
       - jwt-auth: {}
+      - strip-api-prefix: {}
       - proxy:
           action:
             serviceEndpoint: backend

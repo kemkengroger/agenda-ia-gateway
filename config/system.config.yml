@@ -12,3 +12,5 @@ plugins:
   agenda-ia-jwt-auth:
     package: './plugins/jwt-auth'
     secret: "${JWT_SECRET}"
+  agenda-ia-api-prefix:
+    package: './plugins/api-prefix'

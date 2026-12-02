@@ -4,6 +4,9 @@ Passerelle Express Gateway du contrat `openapi_palier1.yaml`. Elle écoute sur
 `http://localhost:8080` et relaie les routes `/api/v1` vers le backend
 `http://localhost:3000`.
 
+La gateway retire le préfixe `/api/v1` avant de transmettre les requêtes,
+pour correspondre aux chemins exposés par le backend.
+
 ## Démarrage local
 
 Le backend doit être disponible sur le port 3000. La gateway et le backend
